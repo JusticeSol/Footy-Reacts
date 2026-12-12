@@ -181,8 +181,10 @@ take sync ran one to three times a day, hours late, against dozens scheduled.
 Nothing time-critical may rely on a cron line. Scores are kept by
 `live-scores.yml`: one job that stays running (`watch:scores`) from up to six
 hours before a kickoff until every game has a result, and starts its successor
-near GitHub's six-hour limit. Its schedule, and the end of either sync, only
-give it chances to start. `check:scores` pins when it waits and stops.
+near GitHub's six-hour limit. From kickoff until three hours after the
+whistle it also fetches new takes and highlights every 15 minutes (about 60
+YouTube units a round). Its schedule, and the end of either sync, only give it
+chances to start. `check:scores` pins when it waits and stops.
 
 `/api/health?key=$CRON_SECRET` reports which configuration actually reached a
 deployment. A failing server component otherwise shows only an opaque digest.

@@ -1,7 +1,8 @@
 name: Live scores
 
 # One job that stays running while games are on, because GitHub cannot be
-# relied on to start one at full time. Anything may start it: it exits within
+# relied on to start one at full time. It keeps scores current, and fetches new
+# reactions and highlights from kickoff until three hours after the whistle. Anything may start it: it exits within
 # a minute when there is no game to wait for, and only one runs at a time.
 on:
   schedule:
@@ -35,7 +36,7 @@ jobs:
 
       - run: npm ci
 
-      - name: Refresh scores until the games are over
+      - name: Keep scores, reactions and highlights fresh until the games are over
         id: watch
         run: npm run watch:scores
         env:
@@ -44,6 +45,10 @@ jobs:
           FOOTBALL_DATA_COMPETITION: ${{ vars.FOOTBALL_DATA_COMPETITION || 'PL' }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
+          TAGGER_MODEL: ${{ vars.TAGGER_MODEL || 'claude-haiku-4-5-20251001' }}
 
       - name: Hand over to a fresh run
         if: ${{ steps.watch.outputs.more == 'true' }}
